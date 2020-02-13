@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=2]
+[gd_scene load_steps=22 format=2]
 
 [ext_resource path="res://Player.gd" type="Script" id=1]
 [ext_resource path="res://assets/images/buildslime.png" type="Texture" id=2]
@@ -9,6 +9,7 @@
 [ext_resource path="res://assets/sound/pickup.ogg" type="AudioStream" id=7]
 [ext_resource path="res://assets/sound/putdown.ogg" type="AudioStream" id=8]
 [ext_resource path="res://assets/music_temp/Algo_Rhythm_Natural.ogg" type="AudioStream" id=9]
+[ext_resource path="res://Scenes/FirstArea.tscn" type="PackedScene" id=10]
 
 [sub_resource type="VisualShaderNodeScalarUniform" id=1]
 uniform_name = "red"
@@ -110,7 +111,6 @@ void light() {
 
 }
 "
-graph_offset = Vector2( 93, 35.75 )
 mode = 1
 flags/light_only = false
 flags/unshaded = true
@@ -148,7 +148,7 @@ shader_param/blue = 1.0
 "player",
 "saveable",
 ]]
-position = Vector2( 96, 144 )
+position = Vector2( 904.08, 231.782 )
 z_index = 1
 script = ExtResource( 1 )
 __meta__ = {
@@ -233,6 +233,8 @@ pause_mode = 2
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Music"]
 stream = ExtResource( 9 )
 volume_db = -11.207
+
+[node name="Map" parent="." instance=ExtResource( 10 )]
 [connection signal="timeout" from="Player/EntitySprite/Blink" to="Player/EntitySprite" method="_on_unblink"]
 [connection signal="timeout" from="Player/EntitySprite/ReBlink" to="Player/EntitySprite" method="_on_reblink"]
 [connection signal="timeout" from="Player/MoveTimer" to="Player" method="_on_MoveTimer_timeout"]

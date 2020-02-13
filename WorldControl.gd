@@ -5,17 +5,17 @@ var world_map : WorldMap = null
 var unloaded_maps = {}
 
 func load_home() -> void:
-	load_map("HomeMap")
+	load_map("FirstArea")
 
 func load_test_map() -> void:
 	load_map("TestMap")
 
 func load_map(target_map_name : String, spawn_entities : bool = true) -> void:
-	if not ResourceLoader.exists("res://assets/maps/" + target_map_name + '.tscn'):
+	if not ResourceLoader.exists("res://Scenes/" + target_map_name + '.tscn'):
 		print('Could not find map scene: ' + target_map_name)
 		return
 	
-	var map_instance = load("res://assets/maps/" + target_map_name + ".tscn").instance()
+	var map_instance = load("res://Scenes/" + target_map_name + ".tscn").instance()
 	if map_instance.id != target_map_name:
 		print('map name id mismatch. name: ' + target_map_name + ' id: ' + map_instance.id)
 	_load_map(map_instance)
@@ -32,7 +32,7 @@ func load_map(target_map_name : String, spawn_entities : bool = true) -> void:
 	var player = get_player()
 	if player:
 		player.set_camera_bounds(world_map.get_camera_bounds())
-	get_node("/root/GlobalData").current_map = target_map_name
+	GlobalData.current_map = target_map_name
 
 func spawn_entities() -> void:
 	var entities = world_map.get_entities()

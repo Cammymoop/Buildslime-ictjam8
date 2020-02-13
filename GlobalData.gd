@@ -24,8 +24,8 @@ func new_game():
 	pause_focus = ''
 	cur_save_filename = ''
 	save_name = 'Jel'
-	get_node("/root/WorldControl").clear_map()
-	get_node("/root/WorldControl").call_deferred('load_home')
+	WorldControl.clear_map()
+	WorldControl.call_deferred('load_home')
 
 func default_settings() -> Dictionary:
 	return {

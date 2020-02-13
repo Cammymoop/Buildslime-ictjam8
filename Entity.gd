@@ -3,7 +3,6 @@ class_name Entity
 
 signal become_active
 
-
 export var squishy = false
 
 var tile_position = Vector2(0, 0)
