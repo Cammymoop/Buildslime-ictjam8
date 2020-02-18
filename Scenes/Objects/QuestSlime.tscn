@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=2]
+
+[ext_resource path="res://Scenes/Objects/QuestSlime.gd" type="Script" id=1]
+[ext_resource path="res://EntitySprite.gd" type="Script" id=2]
+[ext_resource path="res://assets/images/slime_2.png" type="Texture" id=4]
+
+[node name="NPSlime" type="Node2D" groups=[
+"saveable",
+]]
+script = ExtResource( 1 )
+__meta__ = {
+"_edit_group_": true
+}
+
+[node name="EntitySprite" type="Sprite" parent="."]
+position = Vector2( 8, 8 )
+texture = ExtResource( 4 )
+region_enabled = true
+region_rect = Rect2( 48, 0, 16, 16 )
+script = ExtResource( 2 )
+version_i = 3

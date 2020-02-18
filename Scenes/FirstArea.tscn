@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=2]
+[gd_scene load_steps=5 format=2]
 
 [ext_resource path="res://assets/tileset/Main.tres" type="TileSet" id=1]
 [ext_resource path="res://WorldMap.gd" type="Script" id=2]
 [ext_resource path="res://NPSlime.tscn" type="PackedScene" id=3]
+[ext_resource path="res://Scenes/Objects/QuestSlime.tscn" type="PackedScene" id=4]
 
 [node name="Map" type="TileMap" groups=[
 "saveable",
@@ -21,7 +22,7 @@ id = "FirstArea"
 [node name="Entities" type="Node2D" parent="."]
 
 [node name="NPSlime" parent="Entities" instance=ExtResource( 3 )]
-position = Vector2( 738.162, 385.678 )
+position = Vector2( 653.411, 335.055 )
 
 [node name="EntitySprite" parent="Entities/NPSlime" index="0"]
 region_rect = Rect2( 16, 0, 16, 16 )
@@ -46,6 +47,9 @@ version_i = 2
 
 [node name="NPSlime4" parent="Entities" instance=ExtResource( 3 )]
 position = Vector2( 290, 561 )
+
+[node name="QuestSlime" parent="Entities" instance=ExtResource( 4 )]
+position = Vector2( 736.599, 385.648 )
 
 [node name="BG" type="CanvasLayer" parent="."]
 layer = -1

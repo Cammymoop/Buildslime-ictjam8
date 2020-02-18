@@ -2,6 +2,7 @@ extends Node2D
 class_name Entity
 
 signal become_active
+signal nearby_update
 
 export var squishy = false
 
@@ -49,11 +50,19 @@ func post_ready() -> void:
 	AUTOTILES = r_combinator.AUTOTILES
 
 func spawn(new_tilemap, new_tile_position = false) -> void:
+	if r_current_map:
+		r_current_map.disconnect("map_update", self, "on_map_updated")
+	
 	r_current_map = new_tilemap
+	new_tilemap.connect("map_update", self, "on_map_updated")
 	if new_tile_position:
 		set_my_positionv(new_tile_position)
 	
 	set_active(true)
+
+#----------------- Override this to react to map updates
+func on_map_updated(x : int, y : int, index : int) -> void:
+	pass
 
 func set_active(new_active : bool) -> void:
 	active = new_active

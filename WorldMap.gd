@@ -3,6 +3,8 @@ extends TileMap
 
 class_name WorldMap
 
+signal map_update
+
 var TILE : = 16
 
 var NOTHING : = 0
@@ -105,9 +107,11 @@ func get_map_cell(x : int, y : int):
 		index = get_cell(x, y)
 	return index
 
+#Map update signals only sent during "normal" updates using this function
 func set_map_cell(x : int, y : int, index : int, flip_x : bool = false, flip_y : bool = false, transpose : bool = false) -> void:
 	var old = get_cell(x, y)
 	set_cell(x, y, index, flip_x, flip_y, transpose)
+	emit_signal("map_update", x, y, index)
 	if AUTOTILES.has(index) or AUTOTILES.has(old):
 		update_bitmask_area(Vector2(x, y))
 

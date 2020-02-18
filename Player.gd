@@ -136,7 +136,7 @@ func handle_special_smack(first_t : int, second_t : int, special : Array):
 			else:
 				text = 'I can\'t seem to make anything with :tile.' + str(lookup_tile) + ':.'
 			
-			var pause_screen = get_node("/root/UI").get_pause_screen()
+			var pause_screen = UI.get_pause_screen()
 			pause_screen.show_quick_text(text)
 
 func is_holding_stuff() -> bool:
