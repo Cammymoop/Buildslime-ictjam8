@@ -9,7 +9,6 @@ spawn_objects = [ "tree", "tree", "rock", "grass", "seed", "puddle" ]
 spawn_frequencies = [ 1, 6, 21, 11, 4, 9 ]
 spawn_mirrorable = [ false, false, false, true, true, false ]
 rewards = [ "metal", "metal", "chisel", "rock", "rock", "metal_wall", "metal_wall", "stick" ]
-forest = false
 
 [node name="JobGoal" type="TileMap" parent="."]
 visible = false
