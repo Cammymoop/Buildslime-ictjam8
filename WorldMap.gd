@@ -9,6 +9,8 @@ var TILE : = 16
 
 var NOTHING : = 0
 
+export var weird_shader = false
+
 export var map_width : int = 41 setget set_map_width, get_map_width
 export var map_height : int = 41 setget set_map_height, get_map_height
 
@@ -48,6 +50,7 @@ func _ready():
 	BIG_EXTRAS.append(BIG_HV)
 	
 	centered_textures = true
+	
 
 func set_map_width(val) -> void:
 	map_width = val
@@ -82,6 +85,9 @@ func update_editor_bounds() -> void:
 		update()
 
 func _draw():
+	if weird_shader:
+		material.set_shader_param("global_transform", get_global_transform())
+	
 	if Engine.editor_hint:
 		var points = PoolVector2Array([
 			Vector2(start_x * TILE, start_y * TILE),

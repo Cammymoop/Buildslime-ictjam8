@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+export (NodePath) var other_node
+
 func get_pause_screen() -> Node:
 	return get_node("ThemeMaster/PauseScreen")
 
